@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copico — the agentic IDE</title>
+  <meta name="description" content="Copico is an IDE with an agent built in. Plan together, hand off the busywork, review every diff, and keep the final call yours.">
+  <meta name="theme-color" content="#0a0e13">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='10' height='10' x='3' y='3' fill='%234ed58a'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ top bar ============ -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="Copico home">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__word">copico</span>
+      </a>
+
+      <nav class="topnav" aria-label="Primary">
+        <a href="#loop">the loop</a>
+        <a href="#surface">the surface</a>
+        <a href="#stack">stack</a>
+        <a href="#pricing">pricing</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <span class="status" id="status">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__text">agent idle</span>
+        </span>
+        <a class="btn btn--primary" href="#start">download</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 1 · hello ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div class="hero__copy" data-reveal>
+          <p class="eyebrow">// copico · the agentic ide</p>
+          <h1 class="hero__title" id="hero-title">An agent that works <span class="agent-hl">where you work.</span></h1>
+          <p class="hero__sub">Copico is an IDE with an agent built in. Plan together, hand off the busywork, review every diff, and keep the final call yours.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#start">download copico</a>
+            <a class="btn btn--ghost" href="#loop">see the loop <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero__note">macOS · Linux · Windows — free during beta</p>
+        </div>
+
+        <div class="hero__stage" data-reveal>
+          <figure class="session" id="hero-session" aria-label="A Copico agent session in progress">
+            <div class="session__titlebar">
+              <span class="session__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="session__title">copico — agent session</span>
+              <span class="session__state" id="session-state">working</span>
+            </div>
+            <div class="session__body" id="session-body">
+              <span class="agent-cursor" id="agent-cursor" aria-hidden="true"></span>
+
+              <div class="s-phase" data-phase="0">
+                <span class="s-who s-who--you">you</span>
+                <div class="s-line">refactor: cap retries at 3 attempts</div>
+              </div>
+
+              <div class="s-phase" data-phase="1">
+                <span class="s-who s-who--agent">agent</span>
+                <div class="s-line" id="type-line">plan · cap retries in client.go, add a 4th-attempt test</div>
+              </div>
+
+              <div class="s-phase" data-phase="2">
+                <span class="s-who s-who--agent">agent</span>
+                <div class="s-line s-diff s-diff--del">- for { retry(); sleep(backoff) }</div>
+                <div class="s-line s-diff s-diff--add">+ for attempt := 0; attempt &lt; 3; attempt++ {</div>
+                <div class="s-line s-diff s-diff--add">+   if ok { break }</div>
+                <div class="s-line s-diff s-diff--add">+ }</div>
+              </div>
+
+              <div class="s-phase" data-phase="3">
+                <span class="s-who s-who--shell">shell</span>
+                <div class="s-line">$ go test ./...</div>
+                <div class="s-line">ok  copico/client  0.31s</div>
+              </div>
+
+              <div class="s-phase" data-phase="4">
+                <span class="s-who s-who--agent">agent</span>
+                <div class="s-line">✓ done — review the diff</div>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2 · verbs ============ -->
+    <section class="verbs" aria-label="What Copico agents do">
+      <div class="ticker">
+        <div class="ticker__track" id="ticker-track">
+          <span class="ticker__item">plan</span><span class="ticker__item">refactor</span>
+          <span class="ticker__item">test</span><span class="ticker__item">fix</span>
+          <span class="ticker__item">migrate</span><span class="ticker__item">document</span>
+          <span class="ticker__item">review</span><span class="ticker__item">deploy</span>
+          <span class="ticker__item">explain</span><span class="ticker__item">investigate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3 · the loop ============ -->
+    <section class="section" id="loop" aria-labelledby="loop-title">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">// the loop</p>
+        <h2 class="section__title" id="loop-title">How an agent works, one step at a time.</h2>
+        <p class="section__sub">Every task runs through the same four beats — and you stay in the loop at each one.</p>
+      </header>
+
+      <ol class="loop">
+        <li class="loop__step" data-reveal>
+          <span class="loop__num" aria-hidden="true">01</span>
+          <h3 class="loop__name">understand</h3>
+          <p class="loop__body">Copico reads the whole repo, not just the file you have open. History, tests, conventions — it knows how the project works before it proposes a thing.</p>
+        </li>
+        <li class="loop__step" data-reveal>
+          <span class="loop__num" aria-hidden="true">02</span>
+          <h3 class="loop__name">plan</h3>
+          <p class="loop__body">The agent writes down what it will touch and why. You approve, adjust, or fork the plan before anything changes on disk.</p>
+        </li>
+        <li class="loop__step" data-reveal>
+          <span class="loop__num" aria-hidden="true">03</span>
+          <h3 class="loop__name">act</h3>
+          <p class="loop__body">Edits, test runs, and retries happen in a sandbox, scoped to what you approved. The agent shows its work as it goes.</p>
+        </li>
+        <li class="loop__step" data-reveal>
+          <span class="loop__num" aria-hidden="true">04</span>
+          <h3 class="loop__name">verify</h3>
+          <p class="loop__body">Every result comes back as a diff with test output attached. You merge, adjust, or revert — one keypress either way.</p>
+        </li>
+      </ol>
+
+      <p class="section__foot" data-reveal>You stay in the loop. The agent does the busywork. <a href="#side-by-side">Watch a change land →</a></p>
+    </section>
+
+    <!-- ============ 4 · the surface ============ -->
+    <section class="section" id="surface" aria-labelledby="surface-title">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">// the surface</p>
+        <h2 class="section__title" id="surface-title">A full IDE, with an agent at the desk.</h2>
+        <p class="section__sub">Not a chat panel bolted onto an editor. The agent lives in the same windows, tabs, and git workflow you already use.</p>
+      </header>
+
+      <div class="grid3">
+        <article class="card" data-reveal>
+          <span class="card__mark" aria-hidden="true"></span>
+          <h3 class="card__title">sessions that remember</h3>
+          <p class="card__body">Each session carries the repo's history, your config, and earlier decisions. You never re-explain the project.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__mark" aria-hidden="true"></span>
+          <h3 class="card__title">tools with guardrails</h3>
+          <p class="card__body">Shell, git, and network access run scoped and reversible. The agent can't act outside the plan you approved.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__mark" aria-hidden="true"></span>
+          <h3 class="card__title">diffs you can review</h3>
+          <p class="card__body">Semantic diffs, moved-code detection, per-hunk accept or reject. Merging an agent's work feels like reviewing a teammate's PR.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__mark" aria-hidden="true"></span>
+          <h3 class="card__title">tests as the contract</h3>
+          <p class="card__body">The agent treats your test suite as the source of truth, and shows you green output before it says done.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__mark" aria-hidden="true"></span>
+          <h3 class="card__title">crews, not chatbots</h3>
+          <p class="card__body">Spin up focused agents — one plans, one writes, one reviews — and land a single diff at the end.</p>
+        </article>
+        <article class="card" data-reveal>
+          <span class="card__mark" aria-hidden="true"></span>
+          <h3 class="card__title">your keys, your rules</h3>
+          <p class="card__body">Run locally or on your own infra. Keys stay in your keychain, and policy is a file in your repo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 5 · side by side ============ -->
+    <section class="section" id="side-by-side" aria-labelledby="diff-title">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">// side by side</p>
+        <h2 class="section__title" id="diff-title">Watch a change land, then decide.</h2>
+        <p class="section__sub">Nothing an agent does touches your files until you review it. This is the whole pitch in miniature.</p>
+      </header>
+
+      <div class="diff" data-reveal>
+        <div class="diff__card">
+          <div class="diff__tabs">
+            <span class="diff__tab is-active">client.go</span>
+            <span class="diff__tab">send()</span>
+            <span class="diff__badge">agent edit · +3 −2</span>
+          </div>
+
+          <div class="diff__body">
+            <div class="diff__pane diff__pane--before" id="pane-before" aria-label="Before the agent's edit">
+              <div class="d-line">func (c *Client) send(msg Msg) {</div>
+              <div class="d-line d-del">    for {</div>
+              <div class="d-line">        err := c.do(msg)</div>
+              <div class="d-line">        if err == nil {</div>
+              <div class="d-line">            break</div>
+              <div class="d-line">        }</div>
+              <div class="d-line d-del">        sleep(c.backoff)</div>
+              <div class="d-line">    }</div>
+              <div class="d-line">}</div>
+            </div>
+
+            <div class="diff__pane diff__pane--after" id="pane-after" aria-label="After the agent's edit" hidden>
+              <div class="d-line">func (c *Client) send(msg Msg) {</div>
+              <div class="d-line d-add">    for attempt := 0; attempt &lt; 3; attempt++ {</div>
+              <div class="d-line">        err := c.do(msg)</div>
+              <div class="d-line">        if err == nil {</div>
+              <div class="d-line">            break</div>
+              <div class="d-line">        }</div>
+              <div class="d-line d-add">        sleep(c.backoff * (attempt + 1))</div>
+              <div class="d-line">    }</div>
+              <div class="d-line d-add">    return err</div>
+              <div class="d-line">}</div>
+            </div>
+          </div>
+
+          <div class="diff__actions">
+            <button class="btn btn--primary" id="diff-run" type="button">run the agent</button>
+            <span class="diff__hint" id="diff-hint" role="status">agent standing by</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6 · your stack ============ -->
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">// your stack</p>
+        <h2 class="section__title" id="stack-title">Works with what you already use.</h2>
+        <p class="section__sub">Copico reads your project and adapts — languages, frameworks, and anything you can shell out to.</p>
+      </header>
+
+      <div class="stack-panel" data-reveal>
+        <p class="stack-panel__head">$ copico index — detected in this project</p>
+        <ul class="stack-panel__grid">
+          <li>typescript</li><li>python</li><li>go</li><li>rust</li>
+          <li>java</li><li>c#</li><li>ruby</li><li>swift</li>
+          <li>kotlin</li><li>php</li><li>elixir</li><li>lua</li>
+          <li>react</li><li>vue</li><li>svelte</li><li>next.js</li>
+          <li>django</li><li>rails</li><li>sql</li><li>graphql</li>
+          <li>docker</li><li>terraform</li><li>postgres</li><li>redis</li>
+          <li>kubernetes</li><li>aws</li><li>gcp</li><li>+ shell</li>
+        </ul>
+        <p class="stack-panel__foot">…and anything else you can run in a shell.</p>
+      </div>
+    </section>
+
+    <!-- ============ 7 · on your terms ============ -->
+    <section class="section" id="trust" aria-labelledby="trust-title">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">// on your terms</p>
+        <h2 class="section__title" id="trust-title">Control is a file, not a setting.</h2>
+        <p class="section__sub">Agents get the least access that still gets the job done — and every run is recorded.</p>
+      </header>
+
+      <div class="split">
+        <div class="split__copy" data-reveal>
+          <div class="trust-item">
+            <h3 class="trust-item__title">scoped by default</h3>
+            <p class="trust-item__body">No network, shell, or git access until the plan you approved says so.</p>
+          </div>
+          <div class="trust-item">
+            <h3 class="trust-item__title">review gates</h3>
+            <p class="trust-item__body">Require green tests, a human merge, or both. Agents can't ship around your rules.</p>
+          </div>
+          <div class="trust-item">
+            <h3 class="trust-item__title">audit trail</h3>
+            <p class="trust-item__body">Every action an agent takes lands in the log. Look back any time, keep it as long as you like.</p>
+          </div>
+        </div>
+
+        <div class="split__code" data-reveal>
+          <div class="term">
+            <div class="term__bar">
+              <span class="term__file">.copico/policy.yml</span>
+              <span class="term__tag">policy as code</span>
+            </div>
+            <pre class="term__body"><code><span class="tok-com"># copico/policy.yml</span>
+permissions:
+  network:  review      <span class="tok-com"># every request needs approval</span>
+  shell:    sandbox
+  git:      branch-only
+
+review:
+  gates:
+    - tests-green
+    - human-merge
+
+audit:
+  keep: 90d</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8 · in the field ============ -->
+    <section class="section" id="quotes" aria-labelledby="quotes-title">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">// in the field</p>
+        <h2 class="section__title" id="quotes-title">What builders say after a week.</h2>
+      </header>
+
+      <div class="grid3">
+        <figure class="quote" data-reveal>
+          <blockquote class="quote__text">“The first time an agent planned a 14-file refactor and showed me the diff, I stopped thinking of it as autocomplete.”</blockquote>
+          <figcaption class="quote__who"><span class="quote__mark" aria-hidden="true"></span>Maya R. · staff engineer, fintech</figcaption>
+        </figure>
+        <figure class="quote" data-reveal>
+          <blockquote class="quote__text">“We wrote the policy file once. Now agents can't touch prod, can't skip tests, and every run shows up in the log.”</blockquote>
+          <figcaption class="quote__who"><span class="quote__mark" aria-hidden="true"></span>D. Okafor · platform lead</figcaption>
+        </figure>
+        <figure class="quote" data-reveal>
+          <blockquote class="quote__text">“It reverted itself when the tests went red and told me why. That's the bar now.”</blockquote>
+          <figcaption class="quote__who"><span class="quote__mark" aria-hidden="true"></span>Jonas K. · indie builder</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 9 · pricing ============ -->
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">// pricing</p>
+        <h2 class="section__title" id="pricing-title">Simple, and honest about it.</h2>
+        <p class="section__sub">One editor, three ways to run it. Your code stays yours on every plan.</p>
+      </header>
+
+      <div class="plans">
+        <article class="plan" data-reveal>
+          <h3 class="plan__name">solo</h3>
+          <p class="plan__price"><span class="plan__amount">free</span><span class="plan__period">during beta</span></p>
+          <p class="plan__desc">Your account, your runs, no card.</p>
+          <ul class="plan__list">
+            <li>Local agent runs</li>
+            <li>All core features</li>
+            <li>Community support</li>
+          </ul>
+          <a class="btn btn--primary" href="#start">download copico</a>
+        </article>
+
+        <article class="plan plan--pro" data-reveal>
+          <span class="plan__tag">recommended</span>
+          <h3 class="plan__name">pro</h3>
+          <p class="plan__price"><span class="plan__amount">$12</span><span class="plan__period">/ month</span></p>
+          <p class="plan__desc">For individuals who ship every day.</p>
+          <ul class="plan__list">
+            <li>Everything in solo</li>
+            <li>Crews — up to 3 agents</li>
+            <li>Priority support</li>
+            <li>Early access to new models</li>
+          </ul>
+          <a class="btn btn--primary" href="#start">get pro</a>
+        </article>
+
+        <article class="plan" data-reveal>
+          <h3 class="plan__name">team</h3>
+          <p class="plan__price"><span class="plan__amount">$30</span><span class="plan__period">/ user / month</span></p>
+          <p class="plan__desc">For teams that need shared control.</p>
+          <ul class="plan__list">
+            <li>Everything in pro</li>
+            <li>Shared policy files</li>
+            <li>Review gates &amp; audit log</li>
+            <li>SSO / SAML</li>
+          </ul>
+          <a class="btn btn--ghost" href="#start">talk to us</a>
+        </article>
+      </div>
+
+      <p class="section__foot" data-reveal>We don't train on your projects. Ever.</p>
+    </section>
+
+    <!-- ============ 10 · start ============ -->
+    <section class="section section--start" id="start" aria-labelledby="start-title">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">// start</p>
+        <h2 class="section__title" id="start-title">Open a project. Meet your agent.</h2>
+      </header>
+
+      <div class="install" data-reveal>
+        <div class="term term--install">
+          <div class="term__bar">
+            <span class="term__file">terminal — copico</span>
+            <button class="term__copy" id="copy-install" type="button">copy</button>
+          </div>
+          <pre class="term__body" id="install-code"><code>$ brew install copico
+$ copico .
+✓ 41 files indexed · agent ready</code></pre>
+        </div>
+        <p class="install__note">macOS · Linux · Windows — <a href="#top">or grab the installer</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ footer ============ -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#top">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__word">copico</span>
+        </a>
+        <p class="footer__tag">An agentic IDE for developers who keep the final call.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Product">
+        <h4 class="footer__head">product</h4>
+        <a href="#start">download</a>
+        <a href="#loop">the loop</a>
+        <a href="#pricing">pricing</a>
+        <a href="#side-by-side">diffs</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Resources">
+        <h4 class="footer__head">resources</h4>
+        <a href="#top">docs</a>
+        <a href="#top">changelog</a>
+        <a href="#top">status</a>
+        <a href="#top">github</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Company">
+        <h4 class="footer__head">company</h4>
+        <a href="#top">about</a>
+        <a href="#top">careers</a>
+        <a href="#top">contact</a>
+        <a href="#top">privacy</a>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© <span id="year">2026</span> Copico · MIT licensed · built in the open</p>
+      <span class="footer__cursor" aria-hidden="true"></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
